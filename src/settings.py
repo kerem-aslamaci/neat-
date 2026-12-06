@@ -8,3 +8,10 @@ BIRD_START_Y = HEIGHT / 2
 GRAVITY = 1400.0         # piksel / sn^2
 FLAP_VELOCITY = -450.0   # piksel / sn
 MAX_FALL_SPEED = 650.0   # piksel / sn
+# Engel / Boru Sabitleri (Kişi 3)
+PIPE_WIDTH = 70
+PIPE_GAP = 150
+PIPE_SPEED = 240.0
+PIPE_SPAWN_INTERVAL = 1.6
+PIPE_MIN_MARGIN = 60
+BIRD_RADIUS = 16
