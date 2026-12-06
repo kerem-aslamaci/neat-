@@ -1,4 +1,4 @@
-from settings import (
+from src.settings import (
     HEIGHT,
     BIRD_X,
     BIRD_START_Y,
