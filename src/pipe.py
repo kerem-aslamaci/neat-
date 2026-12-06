@@ -23,6 +23,10 @@ except ImportError:
         PIPE_MIN_MARGIN,
         BIRD_RADIUS,
     )
+try:
+    from collision import check_collision as check_all_collisions
+except ImportError:
+    from src.collision import check_collision as check_all_collisions
 
 
 class Pipe:
@@ -139,26 +143,5 @@ class PipeManager:
             pipe.draw(screen)
 
     def check_collision(self, bird_x: float, bird_y: float, radius: float = BIRD_RADIUS) -> bool:
-        """
-        Bölüm sonu tetikleyicisi:
-        Kuş tavana, zemine veya borulardan birine çarptı mı?
-        """
-        # 1. Tavan ve zemin kontrolü
-        if (bird_y - radius) <= 0 or (bird_y + radius) >= HEIGHT:
-            return True
-
-        # 2. Kuşun çarpışma kutusu (Bird sınıfı sadece x, y tuttuğu için burada oluşturuyoruz)
-        bird_rect = pygame.Rect(
-            int(bird_x - radius),
-            int(bird_y - radius),
-            int(radius * 2),
-            int(radius * 2),
-        )
-
-        # 3. Borularla çarpışma kontrolü
-        for pipe in self.pipes:
-            top_rect, bottom_rect = pipe.get_rects()
-            if bird_rect.colliderect(top_rect) or bird_rect.colliderect(bottom_rect):
-                return True
-
-        return False
+        return check_all_collisions(bird_x, bird_y, self.pipes, radius)
+    
