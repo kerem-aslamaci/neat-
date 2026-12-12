@@ -36,6 +36,7 @@ class Pipe:
         gap_size: float = PIPE_GAP,
         width: float = PIPE_WIDTH,
         speed: float = PIPE_SPEED,
+        rng=None,
     ):
         self.x = float(x)
         self.width = float(width)
@@ -46,7 +47,7 @@ class Pipe:
         # Üst ve alt borunun en az PIPE_MIN_MARGIN kadar görünmesini garantiliyoruz
         min_gap_y = PIPE_MIN_MARGIN
         max_gap_y = HEIGHT - self.gap_size - PIPE_MIN_MARGIN
-        self.gap_top = float(random.randint(int(min_gap_y), int(max_gap_y)))
+        self.gap_top = float((rng or random).randint(int(min_gap_y), int(max_gap_y)))
         self.gap_bottom = self.gap_top + self.gap_size
 
     def update(self, dt: float) -> None:
@@ -87,7 +88,9 @@ class PipeManager:
         pipe_gap: float = PIPE_GAP,
         pipe_speed: float = PIPE_SPEED,
         spawn_interval: float = PIPE_SPAWN_INTERVAL,
+        rng=None,
     ):
+        self.rng = rng  # seed kontrolü için (None ise global random)
         self.pipe_gap = float(pipe_gap)
         self.pipe_speed = float(pipe_speed)
         self.spawn_interval = float(spawn_interval)
@@ -110,6 +113,7 @@ class PipeManager:
             x=x_pos,
             gap_size=self.pipe_gap,
             speed=self.pipe_speed,
+            rng=self.rng,
         )
         self.pipes.append(new_pipe)
 
